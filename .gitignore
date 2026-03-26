@@ -37,3 +37,13 @@ out/
 .vscode/
 
 .env
+:Zone.Identifiergit a
+*.pem
+
+# Docker & MySQL Data
+mysql_data/
+*.log
+
+# Gradle build outputs
+build/
+.gradle/

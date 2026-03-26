@@ -1,4 +1,6 @@
 package edu.sau.bigdata.devops_project_2.repository;
-
-public class PatientRepository {
-}
+import edu.sau.bigdata.devops_project_2.entity.Appointment;
+import edu.sau.bigdata.devops_project_2.entity.Doctor;
+import edu.sau.bigdata.devops_project_2.entity.Patient;
+import org.springframework.data.jpa.repository.JpaRepository;
+public interface PatientRepository extends JpaRepository<Patient, Long> {}

@@ -4,23 +4,17 @@ services:
     environment:
       MYSQL_DATABASE: medical_db
       MYSQL_ROOT_PASSWORD: password
+    volumes:
+      - ./mysql_data:/var/lib/mysql  # Hocanın istediği 'f' maddesi: Mount db data
     ports:
       - "3306:3306"
 
   app:
-    build: .
+    image: tunaparlak/devops_project_2:latest # DockerHub'dan çekilecek
+    restart: always
     depends_on:
       - db
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/medical_db
     ports:
       - "8080:8080"
-
-  nginx:
-    image: nginx:alpine
-    ports:
-      - "80:80"
-    volumes:
-      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
-    depends_on:
-      - app
