@@ -37,7 +37,7 @@ out/
 .vscode/
 
 .env
-:Zone.Identifiergit a
+:Zone.Identifier
 *.pem
 
 # Docker & MySQL Data
